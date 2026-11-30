@@ -122,20 +122,47 @@ class Product {
     final t = title.toLowerCase();
     final c = (category ?? '').toLowerCase();
     final cs = (categorySlug ?? '').toLowerCase();
+    final allCats = categories.map((e) => e.toLowerCase()).join(' ');
 
-    if (s.contains('declogger') || t.contains('declogger')) return ProductPdpType.declogger;
-    if (s.contains('glove') || t.contains('glove')) return ProductPdpType.gloves;
-    if (cs.contains('cap') || s.contains('cap') || t.contains('cap') || t.contains('actuator')) return ProductPdpType.caps;
-    if (cs.contains('merch') || c.contains('merch') || s.contains('shirt') || s.contains('tee') || t.contains('t-shirt') || t.contains('hoodie')) return ProductPdpType.merchandise;
-    if (s.contains('anti-rust') || s.contains('ts-50') || t.contains('ts 50') || t.contains('ts-50') || t.contains('anti rust') || cs.contains('anti-rust')) return ProductPdpType.antiRust;
-    if (s.contains('heat-resistant') || t.contains('heat resistant') || t.contains('high heat') || cs.contains('heat')) return ProductPdpType.heatResistant;
-    if (s.contains('fluorescent') || t.contains('fluorescent') || cs.contains('fluorescent')) return ProductPdpType.fluorescent;
-    if (s.contains('metallic') || t.contains('metallic') || t.contains('chrome') || cs.contains('metallic')) return ProductPdpType.metallic;
-    if (cs == 'pre-coat' || s.contains('primer') || t.contains('primer') || c.contains('pre-coat')) return ProductPdpType.preCoat;
-    if (cs == 'lacquer' || s.contains('lacquer') || t.contains('lacquer')) return ProductPdpType.lacquer;
-    if (cs.contains('wood') || c.contains('wood') || t.contains('wood polish') || t.contains('teak') || t.contains('walnut') || t.contains('rosewood')) return ProductPdpType.wood;
-    if (cs.contains('auto') || c.contains('auto') || t.contains('maruti') || t.contains('hyundai') || t.contains('tata') || t.contains('mahindra') || t.contains('honda') || t.contains('toyota') || t.contains('ford') || t.contains('chevrolet')) return ProductPdpType.automotive;
-    if (cs.contains('diy') || c.contains('diy') || t.contains('krayon')) return ProductPdpType.diy;
+    if (s.contains('declogger') || t.contains('declogger') || c.contains('declogger') || cs.contains('declogger')) {
+      return ProductPdpType.declogger;
+    }
+    if (s.contains('glove') || t.contains('glove') || c.contains('glove') || cs.contains('glove')) {
+      return ProductPdpType.gloves;
+    }
+    if (cs.contains('cap') || s.contains('-cap') || s.contains('nightquill') || s.contains('81-cap') || t.contains(' cap') || t.contains('nozzle') || c.contains('cap') || allCats.contains('cap')) {
+      return ProductPdpType.caps;
+    }
+    if (cs.contains('merch') || c.contains('merch') || c.contains('apparel') || s.contains('t-shirt') || s.contains('hoodie') || t.contains('t-shirt') || t.contains('hoodie')) {
+      return ProductPdpType.merchandise;
+    }
+    if (c.contains('metal protection') || cs.contains('metal-protection') || cs.contains('anti-rust') || s.contains('anti-rust') || s.contains('ts-50') || t.contains('ts 50') || t.contains('ts-50') || t.contains('anti rust') || allCats.contains('metal-protection') || allCats.contains('anti-rust')) {
+      return ProductPdpType.antiRust;
+    }
+    if (s.contains('heat-resistant') || t.contains('heat resistant') || t.contains('high heat') || cs.contains('heat') || c.contains('heat')) {
+      return ProductPdpType.heatResistant;
+    }
+    if (s.contains('fluorescent') || t.contains('fluorescent') || cs.contains('fluorescent') || c.contains('fluorescent')) {
+      return ProductPdpType.fluorescent;
+    }
+    if (s.contains('metallic') || t.contains('metallic') || s.contains('chrome-stainless') || s.contains('gold-finish') || s.contains('brass-gold') || cs.contains('metallic') || c.contains('metallic')) {
+      return ProductPdpType.metallic;
+    }
+    if (cs == 'pre-coat' || cs.contains('primer') || s.contains('primer') || s.contains('pre-coat') || t.contains('primer') || c.contains('pre-coat')) {
+      return ProductPdpType.preCoat;
+    }
+    if (cs == 'lacquer' || s.contains('lacquer') || t.contains('lacquer') || c.contains('lacquer')) {
+      return ProductPdpType.lacquer;
+    }
+    if (cs.contains('wood') || c.contains('wood') || s.contains('wood') || s == 'sanding-sealer-base-coat-for-polish' || t.contains('wood') || t.contains('teak') || t.contains('walnut') || t.contains('rosewood')) {
+      return ProductPdpType.wood;
+    }
+    if (cs.contains('auto') || c.contains('auto') || s.contains('automotive') || t.contains('automotive') || s.contains('spray-paint-for-') || t.contains('maruti') || t.contains('hyundai') || t.contains('tata') || t.contains('mahindra') || t.contains('honda') || t.contains('toyota') || t.contains('ford') || t.contains('chevrolet')) {
+      return ProductPdpType.automotive;
+    }
+    if (cs.contains('diy') || c.contains('diy') || t.contains('krayon') || s.contains('krayon')) {
+      return ProductPdpType.diy;
+    }
     return ProductPdpType.graffiti;
   }
 

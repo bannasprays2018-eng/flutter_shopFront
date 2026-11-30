@@ -27,9 +27,12 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/automotive/beforeAfter/
     - assets/circles/
+    - assets/fixacar/toWEBP/
     - assets/griffitiDetail/
     - assets/ranges/
+    - assets/woods/beforeAfter/
     - assets/home/
     - assets/home/mobile/hero/
     - assets/home/mobile/banners/
