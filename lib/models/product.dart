@@ -1,3 +1,63 @@
+class ProductVariant {
+  final String id;
+  final String label;
+  final double price;
+  final double? compareAt;
+  final bool inStock;
+  final String? hexCode;
+  final String? imageUrl;
+
+  const ProductVariant({
+    required this.id,
+    required this.label,
+    required this.price,
+    this.compareAt,
+    this.inStock = true,
+    this.hexCode,
+    this.imageUrl,
+  });
+
+  factory ProductVariant.fromJson(Map<String, dynamic> json, double fallbackPrice) {
+    final double p = (json['price'] is num)
+        ? (json['price'] as num).toDouble()
+        : fallbackPrice;
+    final double? c = (json['compareAt'] is num)
+        ? (json['compareAt'] as num).toDouble()
+        : (json['compare_at_price'] is num)
+            ? (json['compare_at_price'] as num).toDouble()
+            : null;
+    final String lbl = (json['label'] ?? json['title'] ?? json['name'] ?? json['size'] ?? '440ml').toString();
+    final bool stock = json['in_stock'] != false && json['stock']?.toString().toLowerCase() != 'out';
+
+    return ProductVariant(
+      id: json['id']?.toString() ?? lbl,
+      label: lbl,
+      price: p,
+      compareAt: c,
+      inStock: stock,
+      hexCode: json['hex_code']?.toString() ?? json['hex']?.toString(),
+      imageUrl: json['image_url']?.toString(),
+    );
+  }
+}
+
+enum ProductPdpType {
+  graffiti,
+  diy,
+  metallic,
+  fluorescent,
+  heatResistant,
+  antiRust,
+  automotive,
+  preCoat,
+  lacquer,
+  wood,
+  caps,
+  gloves,
+  declogger,
+  merchandise,
+}
+
 class Product {
   final String id;
   final String title;
@@ -5,6 +65,7 @@ class Product {
   final double price;
   final double? compareAt;
   final String? primaryImage;
+  final List<String> images;
   final String? category;
   final String? categorySlug;
   final List<String> categories;
@@ -16,6 +77,9 @@ class Product {
   final double rating;
   final int reviewCount;
   final bool inStock;
+  final List<ProductVariant> variants;
+  final List<String> benefits;
+  final List<String> surfaces;
 
   Product({
     required this.id,
@@ -24,6 +88,7 @@ class Product {
     required this.price,
     this.compareAt,
     this.primaryImage,
+    this.images = const [],
     this.category,
     this.categorySlug,
     this.categories = const [],
@@ -35,6 +100,9 @@ class Product {
     this.rating = 4.8,
     this.reviewCount = 24,
     this.inStock = true,
+    this.variants = const [],
+    this.benefits = const [],
+    this.surfaces = const [],
   });
 
   int get discountPercentage {
@@ -47,6 +115,29 @@ class Product {
 
   bool get hasValidImage =>
       primaryImage != null && primaryImage!.trim().isNotEmpty;
+
+  /// Mirrors banna-sprays/components/product/buy-panel.tsx & product-detail.tsx routing
+  ProductPdpType get pdpType {
+    final s = slug.toLowerCase();
+    final t = title.toLowerCase();
+    final c = (category ?? '').toLowerCase();
+    final cs = (categorySlug ?? '').toLowerCase();
+
+    if (s.contains('declogger') || t.contains('declogger')) return ProductPdpType.declogger;
+    if (s.contains('glove') || t.contains('glove')) return ProductPdpType.gloves;
+    if (cs.contains('cap') || s.contains('cap') || t.contains('cap') || t.contains('actuator')) return ProductPdpType.caps;
+    if (cs.contains('merch') || c.contains('merch') || s.contains('shirt') || s.contains('tee') || t.contains('t-shirt') || t.contains('hoodie')) return ProductPdpType.merchandise;
+    if (s.contains('anti-rust') || s.contains('ts-50') || t.contains('ts 50') || t.contains('ts-50') || t.contains('anti rust') || cs.contains('anti-rust')) return ProductPdpType.antiRust;
+    if (s.contains('heat-resistant') || t.contains('heat resistant') || t.contains('high heat') || cs.contains('heat')) return ProductPdpType.heatResistant;
+    if (s.contains('fluorescent') || t.contains('fluorescent') || cs.contains('fluorescent')) return ProductPdpType.fluorescent;
+    if (s.contains('metallic') || t.contains('metallic') || t.contains('chrome') || cs.contains('metallic')) return ProductPdpType.metallic;
+    if (cs == 'pre-coat' || s.contains('primer') || t.contains('primer') || c.contains('pre-coat')) return ProductPdpType.preCoat;
+    if (cs == 'lacquer' || s.contains('lacquer') || t.contains('lacquer')) return ProductPdpType.lacquer;
+    if (cs.contains('wood') || c.contains('wood') || t.contains('wood polish') || t.contains('teak') || t.contains('walnut') || t.contains('rosewood')) return ProductPdpType.wood;
+    if (cs.contains('auto') || c.contains('auto') || t.contains('maruti') || t.contains('hyundai') || t.contains('tata') || t.contains('mahindra') || t.contains('honda') || t.contains('toyota') || t.contains('ford') || t.contains('chevrolet')) return ProductPdpType.automotive;
+    if (cs.contains('diy') || c.contains('diy') || t.contains('krayon')) return ProductPdpType.diy;
+    return ProductPdpType.graffiti;
+  }
 
   bool matchesCategory(String targetSlug, String targetName) {
     final sLower = targetSlug.trim().toLowerCase();
@@ -65,21 +156,28 @@ class Product {
   }
 
   factory Product.fromJson(Map<String, dynamic> json) {
-    String? img;
+    final List<String> allImages = [];
     if (json['primary_image'] != null && json['primary_image'].toString().isNotEmpty) {
-      img = json['primary_image'].toString();
-    } else if (json['images'] is List && (json['images'] as List).isNotEmpty) {
-      final first = json['images'][0];
-      if (first is Map && first['image_url'] != null) {
-        img = first['image_url'].toString();
+      allImages.add(json['primary_image'].toString());
+    }
+    if (json['images'] is List) {
+      for (final item in json['images'] as List) {
+        if (item is Map && item['image_url'] != null) {
+          final url = item['image_url'].toString();
+          if (url.isNotEmpty && !allImages.contains(url)) allImages.add(url);
+        }
       }
-    } else if (json['media'] is List && (json['media'] as List).isNotEmpty) {
-      final first = json['media'][0];
-      if (first != null && first.toString().startsWith('http')) {
-        img = first.toString();
+    }
+    if (json['media'] is List) {
+      for (final item in json['media'] as List) {
+        if (item != null && item.toString().startsWith('http')) {
+          final url = item.toString();
+          if (!allImages.contains(url)) allImages.add(url);
+        }
       }
     }
 
+    final String? img = allImages.isNotEmpty ? allImages.first : null;
     final double priceVal = (json['price'] is num) ? (json['price'] as num).toDouble() : 149.0;
     final double? compareVal = (json['compareAt'] is num)
         ? (json['compareAt'] as num).toDouble()
@@ -102,6 +200,22 @@ class Product {
       }
     }
 
+    final List<ProductVariant> parsedVariants = [];
+    if (json['variants'] is List) {
+      for (final v in json['variants'] as List) {
+        if (v is Map) {
+          parsedVariants.add(ProductVariant.fromJson(Map<String, dynamic>.from(v), priceVal));
+        }
+      }
+    }
+
+    final List<String> parsedBenefits = (json['benefits'] is List)
+        ? (json['benefits'] as List).map((e) => e.toString()).where((e) => e.isNotEmpty).toList()
+        : [];
+    final List<String> parsedSurfaces = (json['surfaces'] is List)
+        ? (json['surfaces'] as List).map((e) => e.toString()).where((e) => e.isNotEmpty).toList()
+        : [];
+
     return Product(
       id: json['id']?.toString() ?? '',
       title: json['title']?.toString() ?? json['name']?.toString() ?? 'Spray Paint',
@@ -109,6 +223,7 @@ class Product {
       price: priceVal,
       compareAt: compareVal,
       primaryImage: img,
+      images: allImages,
       category: json['category_details'] is Map
           ? json['category_details']['name']?.toString()
           : json['category']?.toString(),
@@ -124,6 +239,9 @@ class Product {
       rating: ratVal,
       reviewCount: revCount,
       inStock: json['in_stock'] != false,
+      variants: parsedVariants,
+      benefits: parsedBenefits,
+      surfaces: parsedSurfaces,
     );
   }
 }

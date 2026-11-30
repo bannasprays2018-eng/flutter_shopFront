@@ -27,6 +27,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/circles/
+    - assets/griffitiDetail/
     - assets/ranges/
     - assets/home/
     - assets/home/mobile/hero/

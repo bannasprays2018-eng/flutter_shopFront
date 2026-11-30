@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import '../core/constants.dart';
 import '../models/product.dart';
-import '../providers/auth_provider.dart';
 import '../providers/home_provider.dart';
 import '../widgets/common/shopfront_app_bar.dart';
+import '../widgets/common/shopfront_bottom_nav.dart';
 import '../widgets/common/shopfront_footer.dart';
 import '../widgets/home/announcement_ticker.dart';
 import '../widgets/home/hero_carousel.dart';
@@ -14,7 +13,9 @@ import '../widgets/home/product_card_item.dart';
 import '../widgets/home/range_banner_card.dart';
 import '../widgets/home/usp_bento_section.dart';
 import '../widgets/home/view_all_card_item.dart';
-import 'login_screen.dart';
+import 'search_screen.dart';
+import 'graffiti_shop_screen.dart';
+import 'product_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -243,6 +244,12 @@ class _HomeScreenState extends State<HomeScreen> {
           final prod = products[idx];
           return ProductCardItem(
             product: prod,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => ProductDetailScreen(product: prod)),
+              );
+            },
             onAddToCart: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -291,9 +298,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final home = context.watch<HomeProvider>();
-    final auth = context.watch<AuthProvider>();
 
-    return Scaffold(
+    final Widget homeBody = Scaffold(
       backgroundColor: const Color(0xFF020202),
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(84),
@@ -407,72 +413,29 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: Color(0xFF0C0C0C),
-          border: Border(top: BorderSide(color: AppColors.border)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildNavItem(icon: LucideIcons.home, label: 'Home', index: 0),
-                _buildNavItem(icon: LucideIcons.layoutGrid, label: 'Shop', index: 1),
-                _buildNavItem(icon: LucideIcons.search, label: 'Search', index: 2),
-                _buildNavItem(icon: LucideIcons.heart, label: 'Wishlist', index: 3),
-                _buildNavItem(
-                  icon: LucideIcons.user,
-                  label: auth.isAuthenticated ? (auth.user?.name ?? 'Account') : 'Sign In',
-                  index: 4,
-                  onTap: () {
-                    if (!auth.isAuthenticated) {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
-  }
 
-  Widget _buildNavItem({
-    required IconData icon,
-    required String label,
-    required int index,
-    VoidCallback? onTap,
-  }) {
-    final isSelected = _navIndex == index;
-    return InkWell(
-      onTap: onTap ?? () => setState(() => _navIndex = index),
-      borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 24,
-              color: isSelected ? AppColors.primary : AppColors.textMuted,
-            ),
-            const SizedBox(height: 5),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                color: isSelected ? Colors.white : AppColors.textMuted,
-              ),
-            ),
-          ],
-        ),
+    return Scaffold(
+      backgroundColor: const Color(0xFF020202),
+      body: IndexedStack(
+        index: _navIndex == 1 ? 1 : 0,
+        children: [
+          homeBody,
+          const GraffitiShopScreen(embedded: true),
+        ],
+      ),
+      bottomNavigationBar: ShopfrontBottomNav(
+        currentIndex: _navIndex,
+        onTabSelected: (idx) {
+          if (idx == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SearchScreen()),
+            );
+            return;
+          }
+          setState(() => _navIndex = idx);
+        },
       ),
     );
   }

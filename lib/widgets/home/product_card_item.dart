@@ -5,6 +5,7 @@ import '../../models/product.dart';
 
 class ProductCardItem extends StatelessWidget {
   final Product product;
+  final VoidCallback? onTap;
   final VoidCallback? onAddToCart;
   final VoidCallback? onToggleWishlist;
   final bool isWishlisted;
@@ -13,6 +14,7 @@ class ProductCardItem extends StatelessWidget {
   const ProductCardItem({
     super.key,
     required this.product,
+    this.onTap,
     this.onAddToCart,
     this.onToggleWishlist,
     this.isWishlisted = false,
@@ -21,7 +23,9 @@ class ProductCardItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
       width: width,
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -205,6 +209,7 @@ class ProductCardItem extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }
