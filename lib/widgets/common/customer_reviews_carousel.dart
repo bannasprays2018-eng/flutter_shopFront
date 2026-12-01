@@ -35,6 +35,7 @@ class CustomerReviewsCarousel extends StatefulWidget {
   final String? titleSuffix;
   final String subtitle;
   final Color accentColor;
+  final TextStyle? titleHighlightStyle;
   final List<CustomerReviewCardData> initialReviews;
   final String? apiEndpoint;
   final ApiClient? apiClient;
@@ -48,6 +49,7 @@ class CustomerReviewsCarousel extends StatefulWidget {
     this.titleSuffix,
     required this.subtitle,
     this.accentColor = AppColors.primary,
+    this.titleHighlightStyle,
     required this.initialReviews,
     this.apiEndpoint,
     this.apiClient,
@@ -190,7 +192,8 @@ class _CustomerReviewsCarouselState extends State<CustomerReviewsCarousel> {
                     TextSpan(text: widget.titlePrefix),
                     TextSpan(
                       text: widget.titleHighlight,
-                      style: TextStyle(color: widget.accentColor),
+                      style: widget.titleHighlightStyle ??
+                          TextStyle(color: widget.accentColor),
                     ),
                     if (widget.titleSuffix != null)
                       TextSpan(text: widget.titleSuffix),
@@ -277,6 +280,9 @@ class _CustomerReviewCard extends StatelessWidget {
   });
 
   Widget _buildHeroImage(String src) {
+    if (src.isEmpty) {
+      return Container(color: const Color(0xFF171717));
+    }
     final isNet = src.startsWith('http://') || src.startsWith('https://');
     if (isNet) {
       return Image.network(
@@ -500,25 +506,33 @@ class _InnerProductShowcaseCard extends StatelessWidget {
                               ),
                             ],
                           ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                'SHOP NOW',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 0.8,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              SizedBox(width: 6),
-                              Icon(
-                                LucideIcons.arrowRight,
-                                size: 12,
-                                color: Colors.white,
-                              ),
-                            ],
+                          child: Builder(
+                            builder: (_) {
+                              final ctaFg =
+                                  accentColor.computeLuminance() > 0.45
+                                      ? Colors.black
+                                      : Colors.white;
+                              return Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'SHOP NOW',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 0.8,
+                                      color: ctaFg,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Icon(
+                                    LucideIcons.arrowRight,
+                                    size: 12,
+                                    color: ctaFg,
+                                  ),
+                                ],
+                              );
+                            },
                           ),
                         ),
                       ],

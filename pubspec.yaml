@@ -31,13 +31,24 @@ flutter:
     - assets/automotive/logo/
     - assets/automotive/testimonials/
     - assets/circles/
+    - assets/diy/cards/
+    - assets/diy/steps/
+    - assets/diy/testimonials/
+    - assets/diyAll/steps/
     - assets/fixacar/
     - assets/fixacar/steps/
     - assets/fixacar/toWEBP/
+    - assets/flou/FluorescentSprays/
+    - assets/flou/cards/
+    - assets/flou/steps/
     - assets/griffitiDetail/
+    - assets/heatregistant/cards/
+    - assets/heatregistant/steps/
+    - assets/heatregistant/testimonials/
     - assets/metal/feature/
     - assets/metal/steps/
     - assets/metal/testimonials/
+    - assets/range/cards/
     - assets/ranges/
     - assets/woods/beforeAfter/
     - assets/woods/steps/

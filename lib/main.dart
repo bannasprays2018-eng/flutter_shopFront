@@ -4,11 +4,16 @@ import 'package:provider/provider.dart';
 import 'core/theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/home_provider.dart';
+import 'screens/all_diy_sprays_screen.dart';
 import 'screens/automotive_shop_screen.dart';
 import 'screens/fix_car_scratch_screen.dart';
+import 'screens/fluorescent_sprays_screen.dart';
+import 'screens/heat_resistant_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/krayon_diy_sprays_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/metal_protect_screen.dart';
+import 'screens/metallic_range_screen.dart';
 import 'screens/restore_wood_screen.dart';
 import 'screens/shade_card_screen.dart';
 
@@ -51,6 +56,11 @@ class BannaShopfrontApp extends StatelessWidget {
           '/automotive': (context) => const AutomotiveShopScreen(),
           '/need/restore-wood': (context) => const RestoreWoodScreen(),
           '/metal-protect': (context) => const MetalProtectScreen(),
+          '/heat-resistant': (context) => const HeatResistantScreen(),
+          '/metallic-range': (context) => const MetallicRangeScreen(),
+          '/krayon-diy-sprays': (context) => const KrayonDiySpraysScreen(),
+          '/fluorescent-sprays': (context) => const FluorescentSpraysScreen(),
+          '/all-diy-sprays': (context) => const AllDiySpraysScreen(),
         },
       ),
     );

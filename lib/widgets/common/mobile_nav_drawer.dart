@@ -7,12 +7,17 @@ import '../../models/banner_slide.dart';
 import '../../providers/auth_provider.dart';
 import '../../screens/about_screen.dart';
 import '../../screens/account_screen.dart';
+import '../../screens/all_diy_sprays_screen.dart';
 import '../../screens/automotive_shop_screen.dart';
 import '../../screens/collection_catalog_screen.dart';
 import '../../screens/fix_car_scratch_screen.dart';
+import '../../screens/fluorescent_sprays_screen.dart';
 import '../../screens/graffiti_shop_screen.dart';
+import '../../screens/heat_resistant_screen.dart';
+import '../../screens/krayon_diy_sprays_screen.dart';
 import '../../screens/login_screen.dart';
 import '../../screens/metal_protect_screen.dart';
+import '../../screens/metallic_range_screen.dart';
 import '../../screens/restore_wood_screen.dart';
 import '../../screens/shade_card_screen.dart';
 import '../home/offers_drawer.dart';
@@ -191,12 +196,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Heat Resistant',
-            subtitle: 'Engine block & silencer paint withstands up to 600°C',
-            categorySlug: 'high-temperature-resistant',
-            fallbackKeyword: 'heat',
-          ),
+          builder: (_) => const HeatResistantScreen(),
         ),
       );
       return;
@@ -204,12 +204,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Metallic Range',
-            subtitle: 'Sparkling metallic flake finishes for metals & accents',
-            categorySlug: 'metallic-finish',
-            fallbackKeyword: 'metallic',
-          ),
+          builder: (_) => const MetallicRangeScreen(),
         ),
       );
       return;
@@ -217,12 +212,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Krayon DIY Sprays',
-            subtitle: '37 versatile shades for craft, home decor & upcycling',
-            categorySlug: 'diy-sprays',
-            fallbackKeyword: 'krayon',
-          ),
+          builder: (_) => const KrayonDiySpraysScreen(),
         ),
       );
       return;
@@ -230,12 +220,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Flourescent Sprays',
-            subtitle: 'High-visibility neon colours that glow under UV light',
-            categorySlug: 'fluorescent-shades',
-            fallbackKeyword: 'fluorescent',
-          ),
+          builder: (_) => const FluorescentSpraysScreen(),
         ),
       );
       return;
@@ -243,12 +228,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'All DIY Sprays',
-            subtitle: 'Browse all multi-surface sprays, primers and finishes',
-            categorySlug: 'diy-sprays',
-            fallbackKeyword: 'krayon',
-          ),
+          builder: (_) => const AllDiySpraysScreen(),
         ),
       );
       return;
