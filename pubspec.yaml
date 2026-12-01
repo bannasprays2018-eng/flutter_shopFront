@@ -35,8 +35,13 @@ flutter:
     - assets/fixacar/steps/
     - assets/fixacar/toWEBP/
     - assets/griffitiDetail/
+    - assets/metal/feature/
+    - assets/metal/steps/
+    - assets/metal/testimonials/
     - assets/ranges/
     - assets/woods/beforeAfter/
+    - assets/woods/steps/
+    - assets/woods/testimonials/
     - assets/home/
     - assets/home/mobile/hero/
     - assets/home/mobile/banners/

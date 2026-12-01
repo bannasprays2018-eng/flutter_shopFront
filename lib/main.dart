@@ -4,9 +4,12 @@ import 'package:provider/provider.dart';
 import 'core/theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/home_provider.dart';
+import 'screens/automotive_shop_screen.dart';
 import 'screens/fix_car_scratch_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/metal_protect_screen.dart';
+import 'screens/restore_wood_screen.dart';
 import 'screens/shade_card_screen.dart';
 
 void main() {
@@ -45,6 +48,9 @@ class BannaShopfrontApp extends StatelessWidget {
           '/login': (context) => const LoginScreen(),
           '/graffiti/shade-card': (context) => const ShadeCardScreen(),
           '/need/fix-a-car-scratch': (context) => const FixCarScratchScreen(),
+          '/automotive': (context) => const AutomotiveShopScreen(),
+          '/need/restore-wood': (context) => const RestoreWoodScreen(),
+          '/metal-protect': (context) => const MetalProtectScreen(),
         },
       ),
     );

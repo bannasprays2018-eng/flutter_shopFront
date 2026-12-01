@@ -7,10 +7,13 @@ import '../../models/banner_slide.dart';
 import '../../providers/auth_provider.dart';
 import '../../screens/about_screen.dart';
 import '../../screens/account_screen.dart';
+import '../../screens/automotive_shop_screen.dart';
 import '../../screens/collection_catalog_screen.dart';
 import '../../screens/fix_car_scratch_screen.dart';
 import '../../screens/graffiti_shop_screen.dart';
 import '../../screens/login_screen.dart';
+import '../../screens/metal_protect_screen.dart';
+import '../../screens/restore_wood_screen.dart';
 import '../../screens/shade_card_screen.dart';
 import '../home/offers_drawer.dart';
 import 'banna_logo.dart';
@@ -164,12 +167,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Shop All Automotive',
-            subtitle: 'Paints, primers, lacquers & accessories for all brands',
-            categorySlug: 'automotive-sprays',
-            fallbackKeyword: 'auto',
-          ),
+          builder: (_) => const AutomotiveShopScreen(),
         ),
       );
       return;
@@ -177,12 +175,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Wood Polish',
-            subtitle: 'Nourish wood grain and restore rich natural lustre',
-            categorySlug: 'wood-polish-sprays',
-            fallbackKeyword: 'wood',
-          ),
+          builder: (_) => const RestoreWoodScreen(),
         ),
       );
       return;
@@ -190,12 +183,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Anti-Rust',
-            subtitle: 'Heavy-duty corrosion barrier for exterior metals',
-            categorySlug: 'metal-protection',
-            fallbackKeyword: 'rust',
-          ),
+          builder: (_) => const MetalProtectScreen(),
         ),
       );
       return;

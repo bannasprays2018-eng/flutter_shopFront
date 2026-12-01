@@ -18,9 +18,12 @@ import '../widgets/home/sticky_offers_button.dart';
 import '../widgets/home/usp_bento_section.dart';
 import '../widgets/home/view_all_card_item.dart';
 import 'search_screen.dart';
+import 'automotive_shop_screen.dart';
 import 'fix_car_scratch_screen.dart';
 import 'graffiti_shop_screen.dart';
+import 'metal_protect_screen.dart';
 import 'product_detail_screen.dart';
+import 'restore_wood_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -174,6 +177,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       context,
                       MaterialPageRoute(builder: (_) => const FixCarScratchScreen()),
                     );
+                  } else if (need['title'] == 'Restore Wood') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const RestoreWoodScreen()),
+                    );
+                  } else if (need['title'] == 'Anti-Rust Spray') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const MetalProtectScreen()),
+                    );
                   }
                 },
                 child: Container(
@@ -249,6 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
     required List<Product> products,
     required bool isLoading,
     required String viewAllSublabel,
+    VoidCallback? onViewAllTap,
   }) {
     if (products.isEmpty && isLoading) {
       return const SizedBox(
@@ -280,7 +294,10 @@ class _HomeScreenState extends State<HomeScreen> {
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (context, idx) {
           if (idx == products.length) {
-            return ViewAllCardItem(sublabel: viewAllSublabel);
+            return ViewAllCardItem(
+              sublabel: viewAllSublabel,
+              onTap: onViewAllTap,
+            );
           }
           final prod = products[idx];
           return ProductCardItem(
@@ -315,6 +332,7 @@ class _HomeScreenState extends State<HomeScreen> {
     required List<Product> products,
     required bool isLoading,
     required String viewAllSublabel,
+    VoidCallback? onViewAllTap,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -331,6 +349,7 @@ class _HomeScreenState extends State<HomeScreen> {
           products: products,
           isLoading: isLoading,
           viewAllSublabel: viewAllSublabel,
+          onViewAllTap: onViewAllTap,
         ),
       ],
     );
@@ -406,7 +425,15 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 28),
 
               // 6. Wood Care Range Banner + Bring Old Wood Back to Life
-              RangeBannerCard(banner: home.getRangeBanner('range-wood')),
+              RangeBannerCard(
+                banner: home.getRangeBanner('range-wood'),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const RestoreWoodScreen()),
+                  );
+                },
+              ),
               const SizedBox(height: 20),
               _buildTabbedShowcase(
                 title: 'Bring old wood back to life',
@@ -417,6 +444,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 products: home.currentWoodProducts,
                 isLoading: home.isLoading,
                 viewAllSublabel: 'Explore Wood Care',
+                onViewAllTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const RestoreWoodScreen()),
+                  );
+                },
               ),
               const SizedBox(height: 28),
 
@@ -436,7 +469,15 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 28),
 
               // 8. Automotive Range Banner + Bring Back the Perfect Finish
-              RangeBannerCard(banner: home.getRangeBanner('range-automotive')),
+              RangeBannerCard(
+                banner: home.getRangeBanner('range-automotive'),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const AutomotiveShopScreen()),
+                  );
+                },
+              ),
               const SizedBox(height: 20),
               _buildTabbedShowcase(
                 title: 'Bring back the perfect finish',
@@ -447,6 +488,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 products: home.currentAutoProducts,
                 isLoading: home.isLoading,
                 viewAllSublabel: 'Explore Automotive',
+                onViewAllTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const AutomotiveShopScreen()),
+                  );
+                },
               ),
               const SizedBox(height: 36),
 
