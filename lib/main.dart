@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'core/theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/home_provider.dart';
+import 'screens/about_screen.dart';
 import 'screens/all_diy_sprays_screen.dart';
 import 'screens/automotive_shop_screen.dart';
 import 'screens/fix_car_scratch_screen.dart';
@@ -16,6 +17,7 @@ import 'screens/metal_protect_screen.dart';
 import 'screens/metallic_range_screen.dart';
 import 'screens/restore_wood_screen.dart';
 import 'screens/shade_card_screen.dart';
+import 'screens/try_it_yourself_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -61,6 +63,8 @@ class BannaShopfrontApp extends StatelessWidget {
           '/krayon-diy-sprays': (context) => const KrayonDiySpraysScreen(),
           '/fluorescent-sprays': (context) => const FluorescentSpraysScreen(),
           '/all-diy-sprays': (context) => const AllDiySpraysScreen(),
+          '/try-it-yourself': (context) => const TryItYourselfScreen(),
+          '/about': (context) => const AboutScreen(),
         },
       ),
     );

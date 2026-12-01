@@ -9,7 +9,6 @@ import '../../screens/about_screen.dart';
 import '../../screens/account_screen.dart';
 import '../../screens/all_diy_sprays_screen.dart';
 import '../../screens/automotive_shop_screen.dart';
-import '../../screens/collection_catalog_screen.dart';
 import '../../screens/fix_car_scratch_screen.dart';
 import '../../screens/fluorescent_sprays_screen.dart';
 import '../../screens/graffiti_shop_screen.dart';
@@ -20,6 +19,7 @@ import '../../screens/metal_protect_screen.dart';
 import '../../screens/metallic_range_screen.dart';
 import '../../screens/restore_wood_screen.dart';
 import '../../screens/shade_card_screen.dart';
+import '../../screens/try_it_yourself_screen.dart';
 import '../home/offers_drawer.dart';
 import 'banna_logo.dart';
 
@@ -152,11 +152,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Spray Lab',
-            subtitle: 'Explore artist shades built for virtual & wall trials',
-            categorySlug: 'graffiti-series-sprays',
-          ),
+          builder: (_) => const TryItYourselfScreen(),
         ),
       );
       return;

@@ -27,6 +27,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/aboutUs/
+    - assets/aboutUs/about-us-page/
     - assets/automotive/beforeAfter/
     - assets/automotive/logo/
     - assets/automotive/testimonials/
