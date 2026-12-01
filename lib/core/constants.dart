@@ -37,6 +37,7 @@ class AppConstants {
   static const String verifyOtpEndpoint = '/web/auth/verify-otp';
   static const String catalogProductsEndpoint = '/web/catalog/products';
   static const String catalogBestsellersEndpoint = '/web/catalog/bestsellers';
+  static const String catalogCouponsEndpoint = '/web/catalog/coupons';
   static const String homeConfigEndpoint = '/webUser/pages/home';
   static const String categoriesEndpoint = '/web/catalog/categories';
   static const String carBrandsEndpoint = '/web/catalog/car-brands';
@@ -46,4 +47,5 @@ class AppConstants {
   static const String keyRefreshToken = 'banna_refresh_token';
   static const String keyUserData = 'banna_user_data';
   static const String keyWishlist = 'banna_wishlist_ids';
+  static const String keyOffersButtonYPct = 'banna_offers_button_y_pct';
 }

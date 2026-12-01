@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/constants.dart';
 import '../models/product.dart';
+import '../models/public_coupon.dart';
 import '../providers/home_provider.dart';
+import '../widgets/common/mobile_nav_drawer.dart';
 import '../widgets/common/shopfront_app_bar.dart';
 import '../widgets/common/shopfront_bottom_nav.dart';
 import '../widgets/common/shopfront_footer.dart';
 import '../widgets/home/announcement_ticker.dart';
 import '../widgets/home/hero_carousel.dart';
+import '../widgets/home/offers_drawer.dart';
 import '../widgets/home/pill_filter_bar.dart';
 import '../widgets/home/product_card_item.dart';
 import '../widgets/home/range_banner_card.dart';
+import '../widgets/home/sticky_offers_button.dart';
 import '../widgets/home/usp_bento_section.dart';
 import '../widgets/home/view_all_card_item.dart';
 import 'search_screen.dart';
@@ -26,6 +30,32 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _navIndex = 0;
+  bool _isOffersDrawerOpen = false;
+  List<PublicCoupon> _cachedCoupons = [];
+  bool _hasFetchedCoupons = false;
+
+  Future<void> _openOffersDrawer() async {
+    if (_isOffersDrawerOpen) return;
+    setState(() => _isOffersDrawerOpen = true);
+    try {
+      await showOffersDrawer(
+        context,
+        cachedCoupons: _cachedCoupons,
+        alreadyFetched: _hasFetchedCoupons,
+        onCouponsLoaded: (coupons) {
+          if (!mounted) return;
+          setState(() {
+            _cachedCoupons = coupons;
+            _hasFetchedCoupons = true;
+          });
+        },
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isOffersDrawerOpen = false);
+      }
+    }
+  }
 
   final List<PillFilterOption> _bestsellerTabs = const [
     PillFilterOption(key: 'all', label: 'All Products'),
@@ -314,11 +344,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-      body: RefreshIndicator(
-        onRefresh: () => home.loadHomeData(),
-        color: AppColors.primary,
-        backgroundColor: AppColors.surface,
-        child: SingleChildScrollView(
+      body: Stack(
+        children: [
+          RefreshIndicator(
+            onRefresh: () => home.loadHomeData(),
+            color: AppColors.primary,
+            backgroundColor: AppColors.surface,
+            child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,6 +445,12 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
+          StickyOffersButton(
+            visible: _navIndex == 0 && !_isOffersDrawerOpen,
+            onTap: _openOffersDrawer,
+          ),
+        ],
+      ),
     );
 
     return Scaffold(
@@ -426,6 +464,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: ShopfrontBottomNav(
         currentIndex: _navIndex,
+        activeRoute: _navIndex == 1 ? '/graffiti/shop' : '/',
         onTabSelected: (idx) {
           if (idx == 2) {
             Navigator.push(
@@ -436,6 +475,17 @@ class _HomeScreenState extends State<HomeScreen> {
           }
           setState(() => _navIndex = idx);
         },
+        onMenuTap: () => showMobileNavDrawer(
+          context,
+          activeRoute: _navIndex == 1 ? '/graffiti/shop' : '/',
+          onNavigateRoute: (route) {
+            if (route == '/graffiti/shop') {
+              setState(() => _navIndex = 1);
+            } else {
+              navigateFromMobileDrawer(context, route);
+            }
+          },
+        ),
       ),
     );
   }

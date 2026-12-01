@@ -6,6 +6,7 @@ import 'providers/auth_provider.dart';
 import 'providers/home_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/shade_card_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,6 +42,7 @@ class BannaShopfrontApp extends StatelessWidget {
         routes: {
           '/': (context) => const HomeScreen(),
           '/login': (context) => const LoginScreen(),
+          '/graffiti/shade-card': (context) => const ShadeCardScreen(),
         },
       ),
     );

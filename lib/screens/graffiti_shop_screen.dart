@@ -410,19 +410,13 @@ class _GraffitiShopScreenState extends State<GraffitiShopScreen> {
         preferredSize: const Size.fromHeight(52),
         child: SafeArea(
           bottom: false,
-          child: Stack(
-            children: [
-              const ShopfrontAppBar(),
-              if (!widget.embedded)
-                Positioned(
-                  left: 4,
-                  top: 2,
-                  child: IconButton(
+          child: ShopfrontAppBar(
+            leading: !widget.embedded
+                ? IconButton(
                     icon: const Icon(LucideIcons.arrowLeft, color: Colors.white, size: 20),
                     onPressed: () => Navigator.pop(context),
-                  ),
-                ),
-            ],
+                  )
+                : null,
           ),
         ),
       ),

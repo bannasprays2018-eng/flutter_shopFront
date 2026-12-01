@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:provider/provider.dart';
 import '../../core/constants.dart';
-import '../../providers/auth_provider.dart';
-import '../../screens/login_screen.dart';
+import 'mobile_nav_drawer.dart';
 
 class ShopfrontBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTabSelected;
+  final VoidCallback? onMenuTap;
+  final String activeRoute;
 
   const ShopfrontBottomNav({
     super.key,
     required this.currentIndex,
     required this.onTabSelected,
+    this.onMenuTap,
+    this.activeRoute = '/',
   });
 
   @override
   Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
-
     return Container(
       decoration: const BoxDecoration(
         color: Color(0xFF0C0C0C),
@@ -36,16 +36,14 @@ class ShopfrontBottomNav extends StatelessWidget {
               _buildNavItem(icon: LucideIcons.search, label: 'Search', index: 2),
               _buildNavItem(icon: LucideIcons.heart, label: 'Wishlist', index: 3),
               _buildNavItem(
-                icon: LucideIcons.user,
-                label: auth.isAuthenticated ? (auth.user?.name ?? 'Account') : 'Sign In',
+                icon: LucideIcons.menu,
+                label: 'Menu',
                 index: 4,
-                onTap: () {
-                  if (!auth.isAuthenticated) {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
-                  } else {
-                    onTabSelected(4);
-                  }
-                },
+                onTap: onMenuTap ??
+                    () => showMobileNavDrawer(
+                          context,
+                          activeRoute: activeRoute,
+                        ),
               ),
             ],
           ),
