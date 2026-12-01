@@ -18,6 +18,7 @@ import '../widgets/home/sticky_offers_button.dart';
 import '../widgets/home/usp_bento_section.dart';
 import '../widgets/home/view_all_card_item.dart';
 import 'search_screen.dart';
+import 'fix_car_scratch_screen.dart';
 import 'graffiti_shop_screen.dart';
 import 'product_detail_screen.dart';
 
@@ -166,8 +167,17 @@ class _HomeScreenState extends State<HomeScreen> {
             separatorBuilder: (_, __) => const SizedBox(width: 12),
             itemBuilder: (context, idx) {
               final need = _needs[idx];
-              return Container(
-                width: 160,
+              return GestureDetector(
+                onTap: () {
+                  if (need['title'] == 'Fix a Car Scratch') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const FixCarScratchScreen()),
+                    );
+                  }
+                },
+                child: Container(
+                  width: 160,
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(18),
@@ -226,6 +236,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ],
                 ),
+              ),
               );
             },
           ),

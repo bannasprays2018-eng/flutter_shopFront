@@ -28,7 +28,11 @@ flutter:
   assets:
     - assets/
     - assets/automotive/beforeAfter/
+    - assets/automotive/logo/
+    - assets/automotive/testimonials/
     - assets/circles/
+    - assets/fixacar/
+    - assets/fixacar/steps/
     - assets/fixacar/toWEBP/
     - assets/griffitiDetail/
     - assets/ranges/

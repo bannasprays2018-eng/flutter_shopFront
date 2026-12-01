@@ -8,6 +8,7 @@ import '../../providers/auth_provider.dart';
 import '../../screens/about_screen.dart';
 import '../../screens/account_screen.dart';
 import '../../screens/collection_catalog_screen.dart';
+import '../../screens/fix_car_scratch_screen.dart';
 import '../../screens/graffiti_shop_screen.dart';
 import '../../screens/login_screen.dart';
 import '../../screens/shade_card_screen.dart';
@@ -155,12 +156,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const CollectionCatalogScreen(
-            title: 'Fix a Car Scratch',
-            subtitle: 'Restore scratches with exact OEM factory colour match',
-            categorySlug: 'automotive-sprays',
-            fallbackKeyword: 'car',
-          ),
+          builder: (_) => const FixCarScratchScreen(),
         ),
       );
       return;
