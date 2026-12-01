@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../core/constants.dart';
 import '../../models/product.dart';
+import '../../providers/auth_provider.dart';
+import '../../providers/wishlist_provider.dart';
 import '../../widgets/pdp/pdp_data.dart';
 import '../../widgets/pdp/pdp_shell.dart';
 
@@ -48,11 +51,39 @@ mixin PdpActionsMixin<T extends StatefulWidget> on State<T> {
     showAddedSnackbar(item.title, 1);
   }
 
+  WishlistProvider? _maybeWishlist() {
+    try {
+      return Provider.of<WishlistProvider>(context);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  bool _isUserAuthenticated() {
+    try {
+      return Provider.of<AuthProvider>(context, listen: false).isAuthenticated;
+    } catch (_) {
+      return false;
+    }
+  }
+
   void handleToggleWishlist() {
+    final wishlist = _maybeWishlist();
+    if (wishlist != null && currentProduct.id.isNotEmpty) {
+      wishlist.toggle(
+        currentProduct.id,
+        isAuthenticated: _isUserAuthenticated(),
+        product: currentProduct,
+      );
+      return;
+    }
     setState(() => isWishlisted = !isWishlisted);
   }
 
   Widget buildPdpScaffold(List<Widget> sections, {ProductVariant? variantOverride}) {
+    final wishlist = _maybeWishlist();
+    final bool wishlisted =
+        wishlist != null ? wishlist.contains(currentProduct.id) : isWishlisted;
     return PdpPageShell(
       product: currentProduct,
       selectedVariant: variantOverride ?? activeVariant,
@@ -60,7 +91,7 @@ mixin PdpActionsMixin<T extends StatefulWidget> on State<T> {
       onQuantityChanged: (q) => setState(() => quantity = q),
       onAddToCart: handleAddToCart,
       onBuyNow: handleBuyNow,
-      isWishlisted: isWishlisted,
+      isWishlisted: wishlisted,
       onToggleWishlist: handleToggleWishlist,
       sections: sections,
     );

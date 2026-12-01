@@ -7,6 +7,7 @@ import '../../models/banner_slide.dart';
 import '../../providers/auth_provider.dart';
 import '../../screens/about_screen.dart';
 import '../../screens/account_screen.dart';
+import '../../screens/addresses_screen.dart';
 import '../../screens/all_diy_sprays_screen.dart';
 import '../../screens/automotive_shop_screen.dart';
 import '../../screens/fix_car_scratch_screen.dart';
@@ -17,9 +18,12 @@ import '../../screens/krayon_diy_sprays_screen.dart';
 import '../../screens/login_screen.dart';
 import '../../screens/metal_protect_screen.dart';
 import '../../screens/metallic_range_screen.dart';
+import '../../screens/orders_screen.dart';
+import '../../screens/profile_screen.dart';
 import '../../screens/restore_wood_screen.dart';
 import '../../screens/shade_card_screen.dart';
 import '../../screens/try_it_yourself_screen.dart';
+import '../../screens/wishlist_screen.dart';
 import '../home/offers_drawer.dart';
 import 'banna_logo.dart';
 
@@ -244,7 +248,15 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const AccountScreen(initialSection: 'profile'),
+          builder: (_) => const AccountScreen(),
+        ),
+      );
+      return;
+    case '/account/profile':
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const ProfileScreen(),
         ),
       );
       return;
@@ -252,7 +264,7 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const AccountScreen(initialSection: 'orders'),
+          builder: (_) => const OrdersScreen(),
         ),
       );
       return;
@@ -260,15 +272,16 @@ void navigateFromMobileDrawer(BuildContext context, String route) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const AccountScreen(initialSection: 'addresses'),
+          builder: (_) => const AddressesScreen(),
         ),
       );
       return;
+    case '/wishlist':
     case '/account/wishlist':
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const AccountScreen(initialSection: 'wishlist'),
+          builder: (_) => const WishlistScreen(),
         ),
       );
       return;
@@ -541,6 +554,12 @@ class _AccountMenuSection extends StatelessWidget {
             _AccountActionTile(
               icon: LucideIcons.user,
               label: 'Profile',
+              isActive: activePath == '/account/profile',
+              onTap: () => onSelectRoute('/account/profile'),
+            ),
+            _AccountActionTile(
+              icon: LucideIcons.layoutGrid,
+              label: 'My Account',
               isActive: activePath == '/account',
               onTap: () => onSelectRoute('/account'),
             ),
@@ -566,7 +585,8 @@ class _AccountMenuSection extends StatelessWidget {
             _AccountActionTile(
               icon: LucideIcons.heart,
               label: 'Wishlist',
-              isActive: activePath == '/account/wishlist',
+              isActive: activePath == '/wishlist' ||
+                  activePath == '/account/wishlist',
               onTap: () => onSelectRoute('/account/wishlist'),
             ),
             const SizedBox(height: 4),
@@ -633,7 +653,9 @@ class _AccountMenuSection extends StatelessWidget {
             _AccountActionTile(
               icon: LucideIcons.heart,
               label: 'Wishlist',
-              onTap: () => onSelectRoute('/login'),
+              isActive: activePath == '/wishlist' ||
+                  activePath == '/account/wishlist',
+              onTap: () => onSelectRoute('/account/wishlist'),
             ),
           ],
         ],

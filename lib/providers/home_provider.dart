@@ -36,6 +36,7 @@ class HomeProvider with ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   List<BannerSlide> get heroSlides => _heroSlides;
+  List<Product> get allProducts => List.unmodifiable(_allProducts);
   List<String> get announcements => _announcements;
   String get selectedBestsellerTab => _selectedBestsellerTab;
   String get selectedGraffitiTab => _selectedGraffitiTab;

@@ -29,8 +29,11 @@ class AppColors {
 }
 
 class AppConstants {
-  // Live Cloud Run backend endpoint (already configured for immediate testing)
-  static const String baseApiUrl = 'https://banna-dashboard-server-974177573861.asia-south1.run.app';
+  // Live backend endpoint (matches banna-sprays/.env NEXT_PUBLIC_API_URL)
+  static const String baseApiUrl = String.fromEnvironment(
+    'API_URL',
+    defaultValue: 'https://server-app-34hxg.ondigitalocean.app',
+  );
 
   // Endpoints
   static const String requestOtpEndpoint = '/web/auth/request-otp';

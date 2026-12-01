@@ -112,6 +112,18 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
+  Future<void> updateLocalUser(UserModel updatedUser) async {
+    _user = updatedUser;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        AppConstants.keyUserData,
+        jsonEncode(updatedUser.toJson()),
+      );
+    } catch (_) {}
+    notifyListeners();
+  }
+
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(AppConstants.keyAccessToken);

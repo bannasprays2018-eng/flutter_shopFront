@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../core/constants.dart';
 import '../providers/auth_provider.dart';
+import '../providers/wishlist_provider.dart';
 import '../widgets/common/shopfront_app_bar.dart';
 
 enum LoginStep { details, otp }
@@ -117,6 +118,10 @@ class _LoginScreenState extends State<LoginScreen> {
     final success = await auth.verifyOtp(phone, code);
 
     if (success && mounted) {
+      try {
+        await context.read<WishlistProvider>().mergeGuestWishlistToAccount();
+      } catch (_) {}
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Signed in successfully!'),

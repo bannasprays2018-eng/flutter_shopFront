@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 import '../core/constants.dart';
 import '../models/product.dart';
 import '../models/public_coupon.dart';
+import '../providers/auth_provider.dart';
 import '../providers/home_provider.dart';
+import '../providers/wishlist_provider.dart';
 import '../widgets/common/mobile_nav_drawer.dart';
 import '../widgets/common/shopfront_app_bar.dart';
 import '../widgets/common/shopfront_bottom_nav.dart';
@@ -37,6 +39,29 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isOffersDrawerOpen = false;
   List<PublicCoupon> _cachedCoupons = [];
   bool _hasFetchedCoupons = false;
+  bool? _syncedForAuth;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    try {
+      final isAuth = Provider.of<AuthProvider>(context).isAuthenticated;
+      if (_syncedForAuth != isAuth) {
+        _syncedForAuth = isAuth;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          try {
+            final wishlist = Provider.of<WishlistProvider>(context, listen: false);
+            final catalog = Provider.of<HomeProvider>(context, listen: false).allProducts;
+            wishlist.sync(
+              isAuthenticated: isAuth,
+              catalogFallback: catalog,
+            );
+          } catch (_) {}
+        });
+      }
+    } catch (_) {}
+  }
 
   Future<void> _openOffersDrawer() async {
     if (_isOffersDrawerOpen) return;

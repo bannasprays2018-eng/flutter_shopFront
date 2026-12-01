@@ -4,7 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'constants.dart';
 
 class ApiClient {
-  final http.Client _client = http.Client();
+  final http.Client _client;
+
+  ApiClient({http.Client? client}) : _client = client ?? http.Client();
 
   // Normalize endpoint to match backend routing
   String _normalizeEndpoint(String endpoint) {
@@ -76,6 +78,28 @@ class ApiClient {
       headers: headers,
       body: jsonEncode(body),
     );
+    return _processResponse(response);
+  }
+
+  Future<dynamic> put(String endpoint, Map<String, dynamic> body) async {
+    final normalized = _normalizeEndpoint(endpoint);
+    final url = '${AppConstants.baseApiUrl}$normalized';
+    final headers = await _getHeaders();
+
+    final response = await _client.put(
+      Uri.parse(url),
+      headers: headers,
+      body: jsonEncode(body),
+    );
+    return _processResponse(response);
+  }
+
+  Future<dynamic> delete(String endpoint) async {
+    final normalized = _normalizeEndpoint(endpoint);
+    final url = '${AppConstants.baseApiUrl}$normalized';
+    final headers = await _getHeaders();
+
+    final response = await _client.delete(Uri.parse(url), headers: headers);
     return _processResponse(response);
   }
 

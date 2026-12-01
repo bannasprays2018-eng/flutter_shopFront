@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:provider/provider.dart';
 import '../../core/constants.dart';
 import '../../models/product.dart';
+import '../../providers/auth_provider.dart';
+import '../../providers/wishlist_provider.dart';
 
 class ProductCardItem extends StatelessWidget {
   final Product product;
@@ -21,8 +24,40 @@ class ProductCardItem extends StatelessWidget {
     this.width = 160,
   });
 
+  WishlistProvider? _maybeWishlist(BuildContext context) {
+    try {
+      return Provider.of<WishlistProvider>(context);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  bool _isUserAuthenticated(BuildContext context) {
+    try {
+      return Provider.of<AuthProvider>(context, listen: false).isAuthenticated;
+    } catch (_) {
+      return false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final wishlistProvider = _maybeWishlist(context);
+    final bool wishlisted =
+        onToggleWishlist != null
+            ? isWishlisted
+            : (wishlistProvider?.contains(product.id) ?? isWishlisted);
+    final VoidCallback? handleWishlistTap = onToggleWishlist ??
+        (wishlistProvider == null
+            ? null
+            : () {
+                wishlistProvider.toggle(
+                  product.id,
+                  isAuthenticated: _isUserAuthenticated(context),
+                  product: product,
+                );
+              });
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -62,7 +97,7 @@ class ProductCardItem extends StatelessWidget {
                 top: 8,
                 right: 8,
                 child: InkWell(
-                  onTap: onToggleWishlist,
+                  onTap: handleWishlistTap,
                   borderRadius: BorderRadius.circular(16),
                   child: Container(
                     width: 30,
@@ -74,9 +109,9 @@ class ProductCardItem extends StatelessWidget {
                     ),
                     child: Center(
                       child: Icon(
-                        LucideIcons.heart,
+                        wishlisted ? Icons.favorite : LucideIcons.heart,
                         size: 14,
-                        color: isWishlisted ? AppColors.primary : Colors.white,
+                        color: wishlisted ? AppColors.primary : Colors.white,
                       ),
                     ),
                   ),
